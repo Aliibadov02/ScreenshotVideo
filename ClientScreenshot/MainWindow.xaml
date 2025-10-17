@@ -1,0 +1,50 @@
+﻿<Window x:Class="StreamApp.MainView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Stream Viewer" Height="480" Width="820"
+        MinHeight="520" MinWidth="720"
+        Background="#202020" WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="80"/>
+        </Grid.RowDefinitions>
+
+        <Border Margin="12" BorderBrush="#555" BorderThickness="2.5" CornerRadius="10">
+            <Image x:Name="StreamDisplay" Stretch="Uniform"/>
+        </Border>
+
+        <Grid Grid.Row="1" Background="#333333">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Button x:Name="StartButton"
+                    Content="▶ Play"
+                    Width="160"
+                    Margin="12"
+                    FontWeight="Bold"
+                    Background="#0099FF"
+                    Foreground="White"
+                    Click="HandleStart"/>
+
+            <Button x:Name="StopButton"
+                    Content="⏹ Pause"
+                    Width="160"
+                    Margin="12"
+                    FontWeight="Bold"
+                    Background="#DD2222"
+                    Foreground="White"
+                    Click="HandleStop"
+                    Visibility="Collapsed"/>
+
+            <TextBox x:Name="ServerBox"
+                     Grid.Column="1"
+                     VerticalAlignment="Center"
+                     Margin="12"
+                     FontSize="15"
+                     Text="192.168.0.100:9000"/>
+        </Grid>
+    </Grid>
+</Window>
